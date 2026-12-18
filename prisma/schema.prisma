@@ -1,0 +1,191 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  QUALITY
+  HOD
+  MANAGEMENT
+}
+
+enum Severity {
+  NEAR_MISS
+  NO_HARM
+  MINOR
+  MODERATE
+  MAJOR
+  SENTINEL
+}
+
+enum IncidentStatus {
+  NEW
+  TRIAGED
+  INVESTIGATING
+  ACTION_PENDING
+  VERIFYING
+  CLOSED
+}
+
+enum ActionStatus {
+  OPEN
+  DONE
+  VERIFIED
+}
+
+enum GoodDirection {
+  LOW
+  HIGH
+}
+
+model Hospital {
+  id       String @id @default(cuid())
+  name     String
+  settings Json   @default("{}")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  phone        String      @unique
+  passwordHash String      @map("password_hash")
+  role         Role
+  departmentId String?     @map("department_id")
+  department   Department? @relation(fields: [departmentId], references: [id])
+  active       Boolean     @default(true)
+
+  reportedIncidents    Incident[]       @relation("reporter")
+  ownedIncidents       Incident[]       @relation("owner")
+  actions              Action[]
+  investigationUpdates Investigation[]
+  indicatorEntries     IndicatorValue[]
+  auditEntries         AuditLog[]
+}
+
+model Department {
+  id              String  @id @default(cuid())
+  name            String  @unique
+  patientDaysNote String? @map("patient_days_note")
+
+  users      User[]
+  incidents  Incident[]
+  indicators Indicator[]
+}
+
+model IncidentType {
+  id     String  @id @default(cuid())
+  name   String  @unique
+  active Boolean @default(true)
+
+  incidents Incident[]
+}
+
+// Incidents are never deleted: a database trigger (see the migration) blocks DELETE.
+model Incident {
+  id              String         @id @default(cuid())
+  number          Int            @unique @default(autoincrement())
+  reportedAt      DateTime       @default(now()) @map("reported_at")
+  occurredAt      DateTime       @map("occurred_at")
+  departmentId    String         @map("department_id")
+  department      Department     @relation(fields: [departmentId], references: [id])
+  typeId          String         @map("type_id")
+  type            IncidentType   @relation(fields: [typeId], references: [id])
+  severity        Severity
+  description     String
+  patientRef      String?        @map("patient_ref")
+  reporterUserId  String?        @map("reporter_user_id")
+  reporter        User?          @relation("reporter", fields: [reporterUserId], references: [id])
+  reporterContact String?        @map("reporter_contact")
+  anonymous       Boolean        @default(false)
+  photoUrl        String?        @map("photo_url")
+  status          IncidentStatus @default(NEW)
+  ownerId         String?        @map("owner_id")
+  owner           User?          @relation("owner", fields: [ownerId], references: [id])
+  closedAt        DateTime?      @map("closed_at")
+
+  investigation Investigation?
+  actions       Action[]
+
+  @@index([status])
+  @@index([departmentId, reportedAt])
+  @@index([reportedAt])
+}
+
+model Investigation {
+  id          String   @id @default(cuid())
+  incidentId  String   @unique @map("incident_id")
+  incident    Incident @relation(fields: [incidentId], references: [id])
+  factors     String[]
+  fiveWhys    String   @default("") @map("five_whys")
+  rootCause   String   @default("") @map("root_cause")
+  updatedById String   @map("updated_by")
+  updatedBy   User     @relation(fields: [updatedById], references: [id])
+  updatedAt   DateTime @updatedAt @map("updated_at")
+}
+
+model Action {
+  id               String       @id @default(cuid())
+  incidentId       String       @map("incident_id")
+  incident         Incident     @relation(fields: [incidentId], references: [id])
+  text             String
+  ownerId          String       @map("owner_id")
+  owner            User         @relation(fields: [ownerId], references: [id])
+  dueDate          DateTime     @map("due_date") @db.Date
+  status           ActionStatus @default(OPEN)
+  doneOn           DateTime?    @map("done_on") @db.Date
+  verificationNote String?      @map("verification_note")
+
+  @@index([incidentId])
+  @@index([status, dueDate])
+}
+
+model Indicator {
+  id               String        @id @default(cuid())
+  code             String        @unique
+  name             String
+  numeratorLabel   String        @map("numerator_label")
+  denominatorLabel String        @map("denominator_label")
+  scale            Int
+  goodDirection    GoodDirection @map("good_direction")
+  target           Float?
+  departmentId     String?       @map("department_id")
+  department       Department?   @relation(fields: [departmentId], references: [id])
+  active           Boolean       @default(true)
+
+  values IndicatorValue[]
+}
+
+model IndicatorValue {
+  id          String    @id @default(cuid())
+  indicatorId String    @map("indicator_id")
+  indicator   Indicator @relation(fields: [indicatorId], references: [id])
+  month       String    @db.Char(7) // YYYY-MM
+  numerator   Int
+  denominator Int
+  enteredById String    @map("entered_by")
+  enteredBy   User      @relation(fields: [enteredById], references: [id])
+  note        String?
+
+  @@unique([indicatorId, month])
+}
+
+// Append-only: a database trigger blocks DELETE.
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?  @map("actor_user_id")
+  actor       User?    @relation(fields: [actorUserId], references: [id])
+  action      String
+  entity      String
+  entityId    String   @map("entity_id")
+  at          DateTime @default(now())
+  ip          String?
+  meta        Json     @default("{}")
+
+  @@index([entity, entityId])
+  @@index([at])
+}

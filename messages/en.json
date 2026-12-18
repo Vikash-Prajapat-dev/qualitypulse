@@ -1,0 +1,11 @@
+{
+  "app": {
+    "name": "QualityPulse",
+    "tagline": "Free incident reporting and quality indicator tracker for hospitals."
+  },
+  "home": {
+    "status": "The app is installed. Sign-in, reporting and dashboards arrive in the next build phases.",
+    "health": "Check system health",
+    "switchLanguage": "हिन्दी में देखें"
+  }
+}

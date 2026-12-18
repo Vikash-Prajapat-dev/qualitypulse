@@ -1,0 +1,59 @@
+{
+  "note": "These are starter definitions. Confirm them against your accreditation body's current standards before using them for submission.",
+  "indicators": [
+    {
+      "code": "FALLS",
+      "name": "Patient falls per 1,000 patient days",
+      "numeratorLabel": "Patient falls in the month",
+      "denominatorLabel": "Inpatient days in the month",
+      "scale": 1000,
+      "goodDirection": "LOW",
+      "target": 1
+    },
+    {
+      "code": "MED_ERRORS",
+      "name": "Medication errors per 1,000 doses",
+      "numeratorLabel": "Medication errors reported",
+      "denominatorLabel": "Medication doses given",
+      "scale": 1000,
+      "goodDirection": "LOW",
+      "target": 2
+    },
+    {
+      "code": "HAI",
+      "name": "Hospital-acquired infections per 1,000 patient days",
+      "numeratorLabel": "New hospital-acquired infections",
+      "denominatorLabel": "Inpatient days in the month",
+      "scale": 1000,
+      "goodDirection": "LOW",
+      "target": 5
+    },
+    {
+      "code": "DISCHARGE_TAT",
+      "name": "Discharges completed within target time (%)",
+      "numeratorLabel": "Discharges completed within the target time",
+      "denominatorLabel": "All discharges",
+      "scale": 100,
+      "goodDirection": "HIGH",
+      "target": 80
+    },
+    {
+      "code": "READMIT_30",
+      "name": "Readmission within 30 days (%)",
+      "numeratorLabel": "Patients readmitted within 30 days",
+      "denominatorLabel": "Discharges",
+      "scale": 100,
+      "goodDirection": "LOW",
+      "target": 5
+    },
+    {
+      "code": "EQUIP_DOWN",
+      "name": "Critical equipment downtime (%)",
+      "numeratorLabel": "Hours critical equipment was out of service",
+      "denominatorLabel": "Hours critical equipment was scheduled for use",
+      "scale": 100,
+      "goodDirection": "LOW",
+      "target": 3
+    }
+  ]
+}
