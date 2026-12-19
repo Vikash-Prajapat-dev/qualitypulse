@@ -13,6 +13,10 @@ const permissions = {
   "actions.create": ["QUALITY"],
   // A department head is limited further, to marking their own actions done.
   "actions.update": ["QUALITY", "HOD"],
+  "indicators.read": ["QUALITY", "ADMIN", "MANAGEMENT"],
+  "reports.read": ["QUALITY", "MANAGEMENT"],
+  "incidents.export": ["QUALITY", "ADMIN"],
+  "audit.read": ["ADMIN"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof permissions;

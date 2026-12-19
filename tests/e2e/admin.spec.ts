@@ -34,7 +34,7 @@ test("admin manages departments, types, indicators and users", async ({ page }) 
   await page.getByRole("link", { name: "Incident types" }).click();
   await expect(page.getByText("Sentinel", { exact: true })).toBeVisible();
 
-  await page.getByRole("link", { name: "Indicators" }).click();
+  await page.getByRole("link", { name: "Indicators", exact: true }).click();
   await expect(page.getByText("These are starter definitions.")).toBeVisible();
   await page.getByRole("button", { name: "Import starter definitions" }).click();
   await expect(page.getByText("Definitions added: 0")).toBeVisible();
@@ -67,7 +67,7 @@ test("admin manages departments, types, indicators and users", async ({ page }) 
 
 test("deactivating a user ends their session at once", async ({ page, browser }) => {
   await signIn(page, "9000000099", "first-password");
-  await expect(page.getByRole("link", { name: "Indicators" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Indicators", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Users" })).toHaveCount(0);
 
   const admin = await (await browser.newContext()).newPage();

@@ -18,6 +18,7 @@ export type ErrorCode =
   | "OWNER_INVALID"
   | "NOT_AT_THIS_STAGE"
   | "PAST_DUE_DATE"
+  | "INCOMPLETE_ROW"
   | "INCIDENT_CLOSED"
   | "CONFLICT"
   | "INTERNAL";
@@ -41,6 +42,7 @@ const statuses: Record<ErrorCode, number> = {
   OWNER_INVALID: 400,
   NOT_AT_THIS_STAGE: 409,
   PAST_DUE_DATE: 400,
+  INCOMPLETE_ROW: 400,
   INCIDENT_CLOSED: 409,
   CONFLICT: 409,
   INTERNAL: 500,

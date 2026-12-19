@@ -10,10 +10,14 @@ import { can, type Permission } from "@/lib/permissions";
 const links: { href: string; key: string; permission: Permission }[] = [
   { href: "/incidents", key: "incidents", permission: "incidents.read" },
   { href: "/actions-list", key: "actions", permission: "incidents.read" },
+  { href: "/indicators", key: "runCharts", permission: "indicators.read" },
+  { href: "/scorecards", key: "scorecards", permission: "reports.read" },
+  { href: "/reports", key: "reports", permission: "reports.read" },
   { href: "/admin/departments", key: "departments", permission: "departments.manage" },
   { href: "/admin/incident-types", key: "incidentTypes", permission: "incidentTypes.manage" },
   { href: "/admin/indicators", key: "indicators", permission: "indicators.manage" },
   { href: "/admin/users", key: "users", permission: "users.manage" },
+  { href: "/admin/audit", key: "audit", permission: "audit.read" },
 ];
 
 export async function AppHeader({ user }: { user: { name: string; role: Role } }) {

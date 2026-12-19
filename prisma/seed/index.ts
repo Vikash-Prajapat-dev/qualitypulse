@@ -2,7 +2,12 @@ import { PrismaClient, type Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";
 
-import { buildDemoIncidents, buildDemoIndicatorValues } from "./demo-data";
+import {
+  buildDemoIncidents,
+  buildDemoIndicatorValues,
+  DEMO_MONTHS,
+  previousMonths,
+} from "./demo-data";
 import { departments, incidentTypes, starterIndicators } from "./reference";
 
 const db = new PrismaClient();
@@ -85,6 +90,18 @@ async function main() {
           },
         });
       }
+
+      const months = previousMonths(now, DEMO_MONTHS);
+      await tx.departmentPatientDays.createMany({
+        data: departments.flatMap((name, i) =>
+          months.map((month, m) => ({
+            departmentId: departmentIds.get(name)!,
+            month,
+            patientDays: 300 + i * 60 + (m % 4) * 15,
+            enteredById: quality.id,
+          })),
+        ),
+      });
 
       const indicatorIds = new Map((await tx.indicator.findMany()).map((i) => [i.code, i.id]));
       await tx.indicatorValue.createMany({

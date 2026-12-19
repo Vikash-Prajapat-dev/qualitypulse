@@ -99,10 +99,37 @@ Points the spec left open, and what was chosen.
     is the reporter.
 38. **Reminder list** is a screen to read or print. Nothing is sent by SMS or email.
 
+## Phase 5: indicators, scorecards, reports and backups
+
+39. **Patient days:** the spec's data model has no per-department patient days, so there
+    is a small table for them, entered on the monthly numbers screen.
+40. **Months** are calendar months in Indian time. An incident belongs to the month it
+    happened, not the month it was reported.
+41. **Run charts** show the last 24 months up to the newest figure. A missing month is a
+    gap, not zero. Control limits are mean plus and minus 3 sample standard deviations,
+    with the lower limit never below zero.
+42. **Off target** compares the latest entered month with the target.
+43. **Reports:** "days to close" runs from report to closure, for incidents closed in
+    the period. "Actions that fell due" counts actions with a due date in the period, up
+    to today; done on time means done on or before that date.
+44. **Scorecards** show overdue actions as of today, whichever month is chosen. Only the
+    quality team and management see scorecards and reports.
+45. **CSV export** never includes the reporter, their contact or the patient reference.
+    The description and root cause are included only for the quality team, not admins.
+    Cells that a spreadsheet would run as a formula are made harmless. Each export is
+    logged.
+46. **Audit log viewer** is for admins only. It does not show who reported an incident,
+    or what an incident change contained.
+47. **Backups:** the `backup` service writes an encrypted `pg_dump` to `backups/` each
+    night after 02:00 Indian time and keeps 14 days. It waits for the app to be healthy,
+    and takes its first backup at once. Keep BACKUP_PASSPHRASE somewhere safe: without
+    it the files cannot be read. Copy them off the PC too.
+48. **Restoring** always goes into a new database, so it cannot overwrite the live one:
+    `docker compose run --rm backup restore <file name> qualitypulse_restore`
+49. **Meeting pack** opens on the last finished month, unless a month is picked on the
+    reports screen.
+
 ## Open for later phases
 
-- **Phase 5:** department scorecards need "incidents per 1,000 patient days", but the
-  data model has no per-department monthly patient days. A small table or an
-  indicator per department will be needed.
 - **Redaction:** spec section 8 lets the quality coordinator redact free text, with the
   change logged. Not built yet; no phase lists it.

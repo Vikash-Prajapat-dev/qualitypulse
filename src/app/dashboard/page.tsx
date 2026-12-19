@@ -3,11 +3,12 @@ import { getTranslations } from "next-intl/server";
 
 import { AppHeader } from "@/components/app-header";
 import { Card } from "@/components/ui/card";
+import { isOffTarget } from "@/lib/indicators";
 import { can } from "@/lib/permissions";
 import { listIncidents } from "@/lib/services/incidents";
+import { listCharts } from "@/lib/services/monthly";
 import { requireUser } from "@/lib/session";
 
-// Indicators off target arrive in Phase 5.
 export default async function DashboardPage({
   searchParams,
 }: {
@@ -31,6 +32,9 @@ export default async function DashboardPage({
         })),
       )
     : [];
+  const offTarget = can(user.role, "indicators.read")
+    ? (await listCharts()).filter((i) => isOffTarget(i.rate, i.target, i.goodDirection)).length
+    : null;
 
   return (
     <>
@@ -60,6 +64,14 @@ export default async function DashboardPage({
               </Card>
             </Link>
           ))}
+          {offTarget !== null && (
+            <Link href="/indicators?view=off">
+              <Card className="p-4">
+                <p className="text-3xl font-semibold">{offTarget}</p>
+                <p className="text-sm">{t("offTarget")}</p>
+              </Card>
+            </Link>
+          )}
         </div>
       </main>
     </>

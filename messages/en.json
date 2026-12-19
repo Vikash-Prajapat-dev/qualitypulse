@@ -34,7 +34,11 @@
     "signOut": "Sign out",
     "incidents": "Incidents",
     "report": "Report an incident",
-    "actions": "Actions"
+    "actions": "Actions",
+    "runCharts": "Run charts",
+    "scorecards": "Scorecards",
+    "reports": "Reports",
+    "audit": "Audit log"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -49,7 +53,8 @@
     "open": "Open incidents",
     "overdue": "With overdue actions",
     "sentinel": "Open sentinel events",
-    "noIncidents": "Your role manages the setup screens. Incidents are handled by the quality team."
+    "noIncidents": "Your role manages the setup screens. Incidents are handled by the quality team.",
+    "offTarget": "Indicators off target"
   },
   "departments": {
     "title": "Departments",
@@ -137,7 +142,8 @@
     "INCIDENT_CLOSED": "This incident is closed. Reopen it to make changes.",
     "CONFLICT": "Someone else changed this at the same time. Reload and try again.",
     "NOT_AT_THIS_STAGE": "That cannot be done at this stage of the incident.",
-    "PAST_DUE_DATE": "The due date cannot be in the past."
+    "PAST_DUE_DATE": "The due date cannot be in the past.",
+    "INCOMPLETE_ROW": "Fill in both numbers, or leave both empty."
   },
   "status": {
     "NEW": "New",
@@ -271,5 +277,73 @@
     "action_verify": "Action verified",
     "action_reopen": "Action reopened",
     "action_edit": "Action edited"
+  },
+  "monthly": {
+    "month": "Month",
+    "show": "Show",
+    "entryTitle": "Monthly numbers, {month}",
+    "enter": "Enter monthly numbers",
+    "note": "Note (optional)",
+    "patientDays": "Patient days by department",
+    "patientDaysHelp": "Used for incidents per 1,000 patient days on the scorecards.",
+    "chartsTitle": "Run charts",
+    "noData": "No data",
+    "nothing": "Nothing to show.",
+    "offTarget": "Off target",
+    "lowerIsBetter": "Lower is better",
+    "higherIsBetter": "Higher is better",
+    "rate": "Rate",
+    "mean": "Mean",
+    "upper": "Upper limit",
+    "lower": "Lower limit",
+    "targetLine": "Target",
+    "limitsGuide": "Control limits are the mean plus and minus 3 standard deviations. Use them as a simple guide.",
+    "limitsNeed": "The mean and control limits appear once there are 12 months of data."
+  },
+  "scorecard": {
+    "title": "Department scorecards, {month}",
+    "hospital": "Whole hospital",
+    "incidents": "Incidents",
+    "per1000": "Incidents per 1,000 patient days",
+    "noPatientDays": "No data",
+    "overdue": "Actions overdue today",
+    "noData": "No data",
+    "target": "target {value}",
+    "offTarget": "Off target",
+    "onTarget": "On target"
+  },
+  "reports": {
+    "title": "Reports",
+    "pack": "Monthly meeting pack",
+    "csv": "Download incidents (CSV)",
+    "perMonth": "Incidents per month",
+    "incidents": "Incidents",
+    "closed": "Incidents closed",
+    "daysToClose": "Average days to close",
+    "actionsDue": "Actions that fell due",
+    "completion": "Of those, done",
+    "onTime": "Of those, done on time",
+    "noData": "No data",
+    "period": "{from} to {to}",
+    "byType": "By type",
+    "byDepartment": "By department",
+    "bySeverity": "By severity",
+    "noIncidents": "No incidents in these months.",
+    "packTitle": "Quality meeting pack, {month}",
+    "printHelp": "Use your browser's Print to print or save as PDF. Overdue actions are as of {date}.",
+    "sentinel": "Open sentinel events",
+    "overdueActions": "Overdue actions",
+    "none": "None.",
+    "daysLate": "{count, plural, one {1 day late} other {# days late}}",
+    "doneOf": "{done} of {due} done"
+  },
+  "audit": {
+    "title": "Audit log",
+    "help": "Who changed what, newest first. Incident details and reporters are not shown here.",
+    "noActor": "No name recorded",
+    "newer": "Newer",
+    "older": "Older",
+    "page": "Page {page} of {pages}",
+    "csv": "Download incidents (CSV)"
   }
 }

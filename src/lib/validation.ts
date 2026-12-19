@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { currentMonth } from "@/lib/indicators";
 import { STATUSES } from "@/lib/incident-status";
 import { SEVERITY_SCALE } from "@/lib/severity";
 
@@ -168,3 +169,28 @@ export const actionUpdateSchema = z
     path: ["verificationNote"],
     message: "a note is needed to verify, and only then",
   });
+
+export const monthSchema = z
+  .string()
+  .regex(/^20\d\d-(0[1-9]|1[0-2])$/, "use YYYY-MM")
+  .refine((month) => month <= currentMonth(), "is in the future");
+
+const count = z.number().int().min(0).max(1_000_000_000);
+
+export const indicatorValueSchema = z.strictObject({
+  month: monthSchema,
+  numerator: count,
+  denominator: count,
+  note: z
+    .string()
+    .trim()
+    .max(500)
+    .nullish()
+    .transform((value) => value || null),
+});
+
+export const monthEntrySchema = z.strictObject({
+  month: monthSchema,
+  values: z.array(indicatorValueSchema.omit({ month: true }).extend({ indicatorId: id })),
+  patientDays: z.array(z.strictObject({ departmentId: id, patientDays: count })),
+});
