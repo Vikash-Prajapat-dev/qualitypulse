@@ -66,7 +66,7 @@ test("the quality coordinator triages, assigns and moves it on", async ({ page }
   await page
     .getByLabel("Owner")
     .selectOption({ label: "Demo Quality Coordinator (Quality coordinator)" });
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved.")).toBeVisible();
   // The lists must show what was saved, not what was there when the page opened.
   await expect(page.getByLabel("Severity")).toHaveValue("MODERATE");

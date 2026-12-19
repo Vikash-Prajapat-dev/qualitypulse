@@ -9,6 +9,7 @@ import { can, type Permission } from "@/lib/permissions";
 
 const links: { href: string; key: string; permission: Permission }[] = [
   { href: "/incidents", key: "incidents", permission: "incidents.read" },
+  { href: "/actions-list", key: "actions", permission: "incidents.read" },
   { href: "/admin/departments", key: "departments", permission: "departments.manage" },
   { href: "/admin/incident-types", key: "incidentTypes", permission: "incidentTypes.manage" },
   { href: "/admin/indicators", key: "indicators", permission: "indicators.manage" },
@@ -23,7 +24,7 @@ export async function AppHeader({ user }: { user: { name: string; role: Role } }
   ]);
 
   return (
-    <header className="border-b">
+    <header className="border-b print:hidden">
       <div className="mx-auto max-w-3xl space-y-2 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/dashboard" className="text-lg font-semibold text-primary">

@@ -8,15 +8,19 @@ import { SeverityBadge } from "@/components/severity-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Select } from "@/components/ui/form-fields";
-import { daysOverdue } from "@/lib/actions";
-import { dateOnly, formatDateTime, todayInIndia } from "@/lib/dates";
+import { formatDateTime } from "@/lib/dates";
 import { AppError } from "@/lib/errors";
 import { STATUSES } from "@/lib/incident-status";
+import { getTimeline } from "@/lib/services/capa";
 import { listDepartments } from "@/lib/services/departments";
 import { listIncidentTypes } from "@/lib/services/incident-types";
 import { getIncident, listOwners, movesFor } from "@/lib/services/incidents";
 import { requirePage } from "@/lib/session";
 import { SEVERITY_SCALE } from "@/lib/severity";
+
+import { ActionsCard } from "./actions-card";
+import { InvestigationCard } from "./investigation";
+import { Timeline } from "./timeline";
 
 export default async function IncidentPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requirePage("incidents.read");
@@ -41,7 +45,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
       triage ? listOwners(incident.department.id) : [],
     ]);
   const moves = movesFor(user, incident);
-  const today = todayInIndia();
+  const timeline = await getTimeline(user, incident.id);
   const reportedBy = incident.anonymous
     ? t("anonymous")
     : user.role === "QUALITY"
@@ -190,27 +194,20 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
           </Card>
         )}
 
-        <Card className="space-y-3">
-          <h2 className="font-semibold">{t("actions")}</h2>
-          {incident.actions.length === 0 && <p className="text-sm">{t("noActions")}</p>}
-          <ul className="space-y-2">
-            {incident.actions.map((action) => (
-              <li key={action.id} className="rounded-md border p-3 text-sm">
-                <p>{action.text}</p>
-                <p className="text-muted-foreground">
-                  {action.owner.name} · {t("due", { date: dateOnly(action.dueDate) })} ·{" "}
-                  {t(`actionStatus.${action.status}`)}
-                </p>
-                {daysOverdue(action, today) > 0 && (
-                  <p className="font-semibold text-destructive">
-                    {t("daysOverdue", { count: daysOverdue(action, today) })}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm text-muted-foreground">{t("actionsLater")}</p>
-        </Card>
+        <InvestigationCard
+          incidentId={incident.id}
+          saved={incident.investigation}
+          editable={user.role === "QUALITY" && !["NEW", "CLOSED"].includes(incident.status)}
+        />
+
+        <ActionsCard
+          viewer={user}
+          incidentId={incident.id}
+          status={incident.status}
+          actions={incident.actions}
+        />
+
+        <Timeline events={timeline} />
       </main>
     </>
   );

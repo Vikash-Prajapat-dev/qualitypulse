@@ -78,6 +78,27 @@ Points the spec left open, and what was chosen.
     is free text, so the form asks people not to write names.
 30. **"Due this week"** means today and the next six days. Dates are India time.
 
+## Phase 4
+
+31. **Who does what with actions.** The quality coordinator adds, edits, verifies and
+    reopens. A department head can only mark their own action done. Spec section 7 could
+    be read as letting a head create actions; this is the narrower reading, as in 23.
+32. **Action owners** are quality coordinators or any department head, since the fix is
+    often another department's job. That head sees the action and its incident number,
+    but not the incident.
+33. **When actions can be added:** while Investigating or Action pending. Reopening an
+    action while the incident is Verifying sends it back to Action pending.
+34. **Closing** needs every action verified, each with a note on how it was checked. The
+    database enforces the note and the done date. The same person may own and verify an
+    action, because a small hospital may have one quality coordinator.
+35. **Actions are not deleted.** To drop a wrong one, edit it, or mark it done and verify
+    it with a note saying why.
+36. **Investigation** can be saved from Triaged until the incident is closed. Nothing in
+    it is compulsory for closing.
+37. **Timeline** comes from the audit log. It leaves out the "created" entry, whose actor
+    is the reporter.
+38. **Reminder list** is a screen to read or print. Nothing is sent by SMS or email.
+
 ## Open for later phases
 
 - **Phase 5:** department scorecards need "incidents per 1,000 patient days", but the

@@ -130,3 +130,41 @@ export const incidentFilterSchema = z.object({
   overdue: z.literal("1").optional(),
   page: z.coerce.number().int().min(1).max(10_000).default(1),
 });
+
+export const FACTORS = ["people", "process", "equipment", "environment", "communication"] as const;
+
+export const investigationSchema = z.strictObject({
+  factors: z.array(z.enum(FACTORS)).transform((list) => [...new Set(list)]),
+  fiveWhys: z.string().trim().max(4000),
+  rootCause: z.string().trim().max(2000),
+});
+
+const actionText = z.string().trim().min(5).max(1000);
+
+export const newActionSchema = z.strictObject({
+  text: actionText,
+  ownerId: id,
+  dueDate: z.iso.date(),
+});
+
+// Either a status move or an edit of an open action, never both.
+export const actionUpdateSchema = z
+  .strictObject({
+    actionId: id,
+    status: z.enum(["OPEN", "DONE", "VERIFIED"]).optional(),
+    verificationNote: z.string().trim().min(5).max(1000).optional(),
+    text: actionText.optional(),
+    ownerId: id.optional(),
+    dueDate: z.iso.date().optional(),
+  })
+  .refine(
+    (patch) => {
+      const edits = [patch.text, patch.ownerId, patch.dueDate].some((v) => v !== undefined);
+      return patch.status ? !edits : edits;
+    },
+    { message: "change the status or the details, one at a time" },
+  )
+  .refine((patch) => (patch.status === "VERIFIED") === (patch.verificationNote !== undefined), {
+    path: ["verificationNote"],
+    message: "a note is needed to verify, and only then",
+  });

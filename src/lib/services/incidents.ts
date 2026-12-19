@@ -14,7 +14,7 @@ export const PAGE_SIZE = 50;
 export type Viewer = { id: string; role: Role; departmentId: string | null };
 
 // A department head only ever sees their own department.
-function scope(viewer: Viewer): Prisma.IncidentWhereInput {
+export function incidentScope(viewer: Viewer): Prisma.IncidentWhereInput {
   if (viewer.role !== "HOD") return {};
   return { departmentId: viewer.departmentId ?? "none" };
 }
@@ -82,7 +82,7 @@ export async function listIncidents(viewer: Viewer, filterInput: unknown = {}) {
   const today = todayInIndia();
   const where: Prisma.IncidentWhereInput = {
     AND: [
-      scope(viewer),
+      incidentScope(viewer),
       filter.status === "OPEN"
         ? { status: { not: "CLOSED" } }
         : filter.status
@@ -119,7 +119,7 @@ export async function getIncident(viewer: Viewer, id: string) {
   // Only the quality team sees who reported, so reporting stays safe.
   const reporter = viewer.role === "QUALITY";
   const incident = await db.incident.findFirst({
-    where: { AND: [{ id }, scope(viewer)] },
+    where: { AND: [{ id }, incidentScope(viewer)] },
     select: {
       ...summary,
       patientRef: true,
@@ -128,15 +128,26 @@ export async function getIncident(viewer: Viewer, id: string) {
       closedAt: true,
       reporter: reporter ? { select: { name: true } } : false,
       reporterContact: reporter,
+      investigation: {
+        select: {
+          factors: true,
+          fiveWhys: true,
+          rootCause: true,
+          updatedAt: true,
+          updatedBy: { select: { name: true } },
+        },
+      },
       actions: {
         select: {
           id: true,
           text: true,
           status: true,
           dueDate: true,
-          owner: { select: { name: true } },
+          doneOn: true,
+          verificationNote: true,
+          owner: { select: { id: true, name: true } },
         },
-        orderBy: { dueDate: "asc" },
+        orderBy: [{ dueDate: "asc" }, { id: "asc" }],
       },
     },
   });
@@ -146,7 +157,7 @@ export async function getIncident(viewer: Viewer, id: string) {
 
 export async function getIncidentPhoto(viewer: Viewer, id: string) {
   const photo = await db.incidentPhoto.findFirst({
-    where: { incidentId: id, incident: scope(viewer) },
+    where: { incidentId: id, incident: incidentScope(viewer) },
     select: { data: true },
   });
   if (!photo) throw new AppError("NOT_FOUND");
@@ -192,7 +203,7 @@ export async function updateIncident(viewer: Viewer, id: string, input: unknown)
   return db.$transaction(
     async (tx) => {
       const before = await tx.incident.findFirst({
-        where: { AND: [{ id }, scope(viewer)] },
+        where: { AND: [{ id }, incidentScope(viewer)] },
         select: {
           status: true,
           ownerId: true,

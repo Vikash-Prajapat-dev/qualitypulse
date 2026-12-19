@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 
 import type { ActionState } from "@/lib/run-action";
 import { Button } from "@/components/ui/button";
@@ -11,18 +11,33 @@ export function ActionForm({
   action,
   submitLabel,
   variant,
+  keepValues,
   children,
 }: {
   action: (state: ActionState, form: FormData) => Promise<ActionState>;
   submitLabel: string;
   variant?: "default" | "outline";
+  // Long forms keep what was typed if saving fails, instead of being cleared.
+  keepValues?: boolean;
   children?: React.ReactNode;
 }) {
   const t = useTranslations();
   const [state, formAction, pending] = useActionState(action, {});
 
   return (
-    <form action={formAction} className="space-y-3">
+    <form
+      action={formAction}
+      onSubmit={
+        keepValues
+          ? (event) => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              startTransition(() => formAction(data));
+            }
+          : undefined
+      }
+      className="space-y-3"
+    >
       {children}
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" variant={variant} disabled={pending}>

@@ -1,5 +1,5 @@
-// Overdue and due-this-week rules for corrective actions. Unit tested.
-import type { ActionStatus } from "@prisma/client";
+// Rules for corrective actions: who may move them, and overdue maths. Unit tested.
+import type { ActionStatus, IncidentStatus, Role } from "@prisma/client";
 
 import { dateOnly } from "@/lib/dates";
 
@@ -30,4 +30,27 @@ export function reminderLists<T extends DatedAction>(actions: T[], today: string
     overdue: sorted.filter((action) => isOverdue(action, today)),
     dueThisWeek: sorted.filter((action) => isDueThisWeek(action, today)),
   };
+}
+
+const actionMoves: Record<ActionStatus, ActionStatus[]> = {
+  OPEN: ["DONE"],
+  DONE: ["VERIFIED", "OPEN"],
+  VERIFIED: ["OPEN"],
+};
+
+// Null when allowed. A department head can only report their own action as done.
+export function checkActionMove(
+  from: ActionStatus,
+  to: ActionStatus,
+  actor: { role: Role; isOwner: boolean },
+): "INVALID_MOVE" | "FORBIDDEN" | null {
+  if (actor.role !== "QUALITY" && !(actor.role === "HOD" && actor.isOwner)) return "FORBIDDEN";
+  if (!actionMoves[from].includes(to)) return "INVALID_MOVE";
+  if (actor.role === "HOD" && !(from === "OPEN" && to === "DONE")) return "FORBIDDEN";
+  return null;
+}
+
+// Actions come out of the investigation, so they are added during or after it.
+export function canAddActions(status: IncidentStatus): boolean {
+  return status === "INVESTIGATING" || status === "ACTION_PENDING";
 }

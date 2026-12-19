@@ -33,7 +33,8 @@
     "users": "Users",
     "signOut": "Sign out",
     "incidents": "Incidents",
-    "report": "Report an incident"
+    "report": "Report an incident",
+    "actions": "Actions"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -132,9 +133,11 @@
     "NEEDS_ACTION": "At least one corrective action is needed first.",
     "OPEN_ACTIONS": "Some actions are still open.",
     "UNVERIFIED_ACTIONS": "Every action must be checked first.",
-    "OWNER_INVALID": "The owner must be a quality coordinator or the head of this department.",
+    "OWNER_INVALID": "Choose a quality coordinator or a suitable department head.",
     "INCIDENT_CLOSED": "This incident is closed. Reopen it to make changes.",
-    "CONFLICT": "Someone else changed this at the same time. Reload and try again."
+    "CONFLICT": "Someone else changed this at the same time. Reload and try again.",
+    "NOT_AT_THIS_STAGE": "That cannot be done at this stage of the incident.",
+    "PAST_DUE_DATE": "The due date cannot be in the past."
   },
   "status": {
     "NEW": "New",
@@ -200,16 +203,73 @@
     "contact": "Contact",
     "photo": "Photo attached to the report",
     "moveTo": "Move to {status}",
-    "triageTitle": "Triage and assignment",
-    "actions": "Corrective and preventive actions",
-    "noActions": "No actions yet.",
-    "actionsLater": "Actions cannot be added or updated here yet.",
+    "triageTitle": "Triage and assignment"
+  },
+  "investigation": {
+    "title": "Investigation",
+    "factors": "What contributed?",
+    "factor": {
+      "people": "People",
+      "process": "Process",
+      "equipment": "Equipment",
+      "environment": "Environment",
+      "communication": "Communication"
+    },
+    "fiveWhys": "Five whys",
+    "why": "Why {number}?",
+    "rootCause": "Root cause, in short",
+    "save": "Save investigation",
+    "savedBy": "Last saved by {name}, {when}",
+    "none": "Not filled in",
+    "notYet": "Not investigated yet."
+  },
+  "capa": {
+    "title": "Corrective and preventive actions",
+    "none": "No actions yet.",
+    "add": "Add an action",
+    "addButton": "Add action",
+    "addWhen": "Actions can be added while the incident is being investigated or has an action pending.",
+    "text": "What will be done",
+    "owner": "Who will do it",
+    "chooseOwner": "Choose a person",
+    "dueDate": "Due date",
     "due": "Due {date}",
+    "doneOn": "Done {date}",
     "daysOverdue": "{count, plural, one {1 day overdue} other {# days overdue}}",
-    "actionStatus": {
+    "status": {
       "OPEN": "Open",
       "DONE": "Done, not yet checked",
       "VERIFIED": "Verified"
-    }
+    },
+    "markDone": "Mark done",
+    "verify": "Verify",
+    "note": "How was it checked?",
+    "checked": "Checked: {note}",
+    "reopen": "Not done properly, reopen",
+    "edit": "Edit",
+    "saveChanges": "Save changes",
+    "board": "Actions",
+    "reminders": "Weekly reminder list",
+    "remindersHelp": "Overdue or due in the seven days from {date}, by person.",
+    "overdue": "Overdue",
+    "dueThisWeek": "Due this week",
+    "awaitingCheck": "Done, waiting to be checked",
+    "later": "Due later",
+    "nothing": "Nothing here.",
+    "incident": "Incident #{number}"
+  },
+  "timeline": {
+    "title": "Timeline",
+    "occurred": "Happened",
+    "reported": "Reported",
+    "closed": "Closed",
+    "triage": "Triage details changed",
+    "status": "Moved from {from} to {to}",
+    "investigation_save": "Investigation saved",
+    "action_create": "Action added",
+    "action_done": "Action marked done",
+    "action_verify": "Action verified",
+    "action_reopen": "Action reopened",
+    "action_edit": "Action edited"
   }
 }
