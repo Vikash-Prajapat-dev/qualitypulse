@@ -4,8 +4,118 @@
     "tagline": "Free incident reporting and quality indicator tracker for hospitals."
   },
   "home": {
-    "status": "The app is installed. Sign-in, reporting and dashboards arrive in the next build phases.",
+    "status": "Staff sign in below. The public incident report form arrives in the next build phase.",
     "health": "Check system health",
-    "switchLanguage": "हिन्दी में देखें"
+    "signIn": "Sign in"
+  },
+  "common": {
+    "switchLanguage": "हिन्दी में देखें",
+    "name": "Name",
+    "add": "Add",
+    "save": "Save",
+    "saved": "Saved.",
+    "active": "Active",
+    "inactive": "Inactive",
+    "department": "Department"
+  },
+  "login": {
+    "title": "Staff sign in",
+    "phone": "Phone number",
+    "password": "Password",
+    "submit": "Sign in",
+    "failed": "Could not sign in. Check the number and password. After 5 wrong tries, wait 15 minutes."
+  },
+  "nav": {
+    "departments": "Departments",
+    "incidentTypes": "Incident types",
+    "indicators": "Indicators",
+    "users": "Users",
+    "signOut": "Sign out"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "QUALITY": "Quality coordinator",
+    "HOD": "Department head",
+    "MANAGEMENT": "Management"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "empty": "Incidents, sentinel events and overdue actions will appear here in the next phases.",
+    "denied": "Your role cannot open that page."
+  },
+  "departments": {
+    "title": "Departments",
+    "add": "Add a department",
+    "patientDaysNote": "Note on patient days (optional)"
+  },
+  "incidentTypes": {
+    "title": "Incident types",
+    "add": "Add an incident type",
+    "severityTitle": "Severity scale"
+  },
+  "severity": {
+    "NEAR_MISS": {
+      "name": "Near-miss",
+      "description": "Caught before it reached the patient."
+    },
+    "NO_HARM": {
+      "name": "No harm",
+      "description": "Reached the patient but caused no harm."
+    },
+    "MINOR": {
+      "name": "Minor",
+      "description": "Slight, short-lived harm needing little or no treatment."
+    },
+    "MODERATE": {
+      "name": "Moderate",
+      "description": "Harm needing extra treatment or a longer stay."
+    },
+    "MAJOR": {
+      "name": "Major",
+      "description": "Serious or lasting harm."
+    },
+    "SENTINEL": {
+      "name": "Sentinel",
+      "description": "Unexpected death or severe permanent harm. Needs immediate review."
+    }
+  },
+  "indicators": {
+    "title": "Indicator definitions",
+    "note": "These are starter definitions. Confirm them against your accreditation body's current standards before using them for submission.",
+    "importHelp": "Adds any starter definition that is missing. Definitions you have edited are not changed.",
+    "import": "Import starter definitions",
+    "imported": "Definitions added: {count}",
+    "add": "Add an indicator",
+    "code": "Short code",
+    "codeHelp": "2 to 30 letters, numbers or underscores",
+    "numeratorLabel": "Numerator (what is counted)",
+    "denominatorLabel": "Denominator (out of what)",
+    "scale": "Rate",
+    "per100": "Per 100 (percent)",
+    "per1000": "Per 1,000",
+    "goodDirection": "Good when",
+    "low": "Low",
+    "high": "High",
+    "target": "Target (optional)",
+    "wholeHospital": "Whole hospital"
+  },
+  "users": {
+    "title": "Users",
+    "add": "Add a user",
+    "phone": "Phone number (10 digits)",
+    "role": "Role",
+    "noDepartment": "None",
+    "password": "Password (8 characters or more)",
+    "newPassword": "New password (leave empty to keep)"
+  },
+  "errors": {
+    "BAD_REQUEST": "Check the fields and try again. A department head needs a department.",
+    "UNAUTHORIZED": "Please sign in again.",
+    "FORBIDDEN": "Your role cannot do this.",
+    "NOT_FOUND": "That record no longer exists.",
+    "DUPLICATE": "That name, code or phone number is already used.",
+    "LAST_ADMIN": "There must be at least one active admin.",
+    "SELF_LOCKOUT": "You cannot remove your own admin access.",
+    "INTERNAL": "Something went wrong. Try again."
   }
 }

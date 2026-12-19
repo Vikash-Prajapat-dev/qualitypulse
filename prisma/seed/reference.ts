@@ -1,18 +1,6 @@
-import { z } from "zod";
+import { starterIndicators as loadStarterIndicators } from "../../src/lib/indicator-definitions";
 
-import indicatorsFile from "./indicators.json";
-
-const indicatorSchema = z.object({
-  code: z.string().min(1),
-  name: z.string().min(1),
-  numeratorLabel: z.string().min(1),
-  denominatorLabel: z.string().min(1),
-  scale: z.union([z.literal(100), z.literal(1000)]),
-  goodDirection: z.enum(["LOW", "HIGH"]),
-  target: z.number().nonnegative().optional(),
-});
-
-export const starterIndicators = z.array(indicatorSchema).parse(indicatorsFile.indicators);
+export const starterIndicators = loadStarterIndicators();
 
 export const incidentTypes = [
   "Medication",

@@ -29,6 +29,26 @@ Points the spec left open, and what was chosen.
     (inside the Prisma CLI). Both handle only this project's own files. The offered fixes are
     major upgrades outside the required stack; recheck in Phase 7.
 
+## Phase 2
+
+12. **Auth.js v5** is still published as a beta (`next-auth@5.0.0-beta.32`); it is the
+    version built for the App Router, so it is pinned.
+13. **Secure cookies** are set when the app is served over HTTPS. A hospital LAN at
+    `http://server:3012` cannot use them; put HTTPS in front to meet spec section 8.
+14. **Sessions** last 12 hours and are checked against the database on each request, so
+    deactivating a user or resetting a password takes effect at once.
+15. **Login limit:** 5 wrong tries per phone number, then 15 minutes' wait. Someone who
+    knows a staff number can lock it for that time. The count resets on restart.
+16. **No self-service password change.** An admin resets passwords.
+17. **Departments** can be added and renamed, not deleted. Incident types and users are
+    switched off instead of deleted.
+18. **Severity scale** is fixed in code, with names and descriptions in `messages/`. The
+    descriptions are plain-language starters, not an official classification.
+19. **Indicator import** adds missing definitions from `indicators.json` and never
+    overwrites edited ones. The file is built into the app, so rebuild after editing it.
+20. **Admin screens use server actions.** REST routes exist where spec section 7 lists
+    them (auth, indicators).
+
 ## Open for later phases
 
 - **Phase 5:** department scorecards need "incidents per 1,000 patient days", but the
