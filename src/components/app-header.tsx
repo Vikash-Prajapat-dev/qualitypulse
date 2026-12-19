@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { can, type Permission } from "@/lib/permissions";
 
 const links: { href: string; key: string; permission: Permission }[] = [
+  { href: "/incidents", key: "incidents", permission: "incidents.read" },
   { href: "/admin/departments", key: "departments", permission: "departments.manage" },
   { href: "/admin/incident-types", key: "incidentTypes", permission: "incidentTypes.manage" },
   { href: "/admin/indicators", key: "indicators", permission: "indicators.manage" },
@@ -41,6 +42,9 @@ export async function AppHeader({ user }: { user: { name: string; role: Role } }
           {user.name} · {roles(user.role)}
         </p>
         <nav className="flex flex-wrap gap-4 text-sm font-medium">
+          <Link href="/report" className="py-1 text-primary underline">
+            {nav("report")}
+          </Link>
           {links
             .filter((link) => can(user.role, link.permission))
             .map((link) => (

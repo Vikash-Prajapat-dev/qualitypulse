@@ -49,8 +49,39 @@ Points the spec left open, and what was chosen.
 20. **Admin screens use server actions.** REST routes exist where spec section 7 lists
     them (auth, indicators).
 
+## Phase 3
+
+21. **Status moves** go one step forward: New, Triaged, Investigating, Action pending,
+    Verifying, Closed. Steps back: Action pending to Investigating, Verifying to Action
+    pending (check failed), Closed to Investigating (reopen). Investigating onward needs
+    an owner.
+22. **No closing without a checked action.** Verifying needs at least one action and none
+    open; Closed needs every action verified. An incident with no corrective action cannot
+    be closed.
+23. **Department heads** can move their own department's incidents between Investigating,
+    Action pending and Verifying. Triage, assignment, failing a check, closing and
+    reopening are for the quality coordinator. Spec sections 2 and 7 read differently
+    here; this is the narrower reading that still lets a head update their incidents.
+24. **Admins cannot see incidents**, following the roles in spec sections 2 and 7. Give a
+    person who does both jobs a second, quality coordinator account.
+25. **Who reported** (name and contact) is shown to the quality coordinator only.
+26. **Owner** must be a quality coordinator or the head of the incident's department.
+27. **Photos** are shrunk on the phone, then stripped of all metadata (location, device,
+    time) by the server, which accepts JPEG only, up to 1 MB. They are stored in the
+    database so the nightly backup covers them.
+28. **Report limit** is 5 per network address per hour (`REPORT_LIMIT_PER_HOUR`). The
+    address is held in memory only. Behind Docker Desktop or a shared router, many phones
+    can look like one address, so a hospital may need to raise it (checked on this PC: the
+    app saw Docker's internal address, not the caller's). Without a reverse
+    proxy the address can also be forged.
+29. **Patient ID** must contain a digit and no spaces, to keep names out. The description
+    is free text, so the form asks people not to write names.
+30. **"Due this week"** means today and the next six days. Dates are India time.
+
 ## Open for later phases
 
 - **Phase 5:** department scorecards need "incidents per 1,000 patient days", but the
   data model has no per-department monthly patient days. A small table or an
   indicator per department will be needed.
+- **Redaction:** spec section 8 lets the quality coordinator redact free text, with the
+  change logged. Not built yet; no phase lists it.

@@ -4,9 +4,10 @@
     "tagline": "Free incident reporting and quality indicator tracker for hospitals."
   },
   "home": {
-    "status": "Staff sign in below. The public incident report form arrives in the next build phase.",
+    "status": "Saw something go wrong, or nearly go wrong? Report it in under a minute. No sign-in needed.",
     "health": "Check system health",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "report": "Report an incident"
   },
   "common": {
     "switchLanguage": "हिन्दी में देखें",
@@ -30,7 +31,9 @@
     "incidentTypes": "Incident types",
     "indicators": "Indicators",
     "users": "Users",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "incidents": "Incidents",
+    "report": "Report an incident"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -40,8 +43,12 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "empty": "Incidents, sentinel events and overdue actions will appear here in the next phases.",
-    "denied": "Your role cannot open that page."
+    "denied": "Your role cannot open that page.",
+    "new": "New, waiting for triage",
+    "open": "Open incidents",
+    "overdue": "With overdue actions",
+    "sentinel": "Open sentinel events",
+    "noIncidents": "Your role manages the setup screens. Incidents are handled by the quality team."
   },
   "departments": {
     "title": "Departments",
@@ -109,13 +116,100 @@
     "newPassword": "New password (leave empty to keep)"
   },
   "errors": {
-    "BAD_REQUEST": "Check the fields and try again. A department head needs a department.",
+    "BAD_REQUEST": "Check the fields and try again. (A department head needs a department.)",
     "UNAUTHORIZED": "Please sign in again.",
     "FORBIDDEN": "Your role cannot do this.",
     "NOT_FOUND": "That record no longer exists.",
     "DUPLICATE": "That name, code or phone number is already used.",
     "LAST_ADMIN": "There must be at least one active admin.",
     "SELF_LOCKOUT": "You cannot remove your own admin access.",
-    "INTERNAL": "Something went wrong. Try again."
+    "INTERNAL": "Something went wrong. Try again.",
+    "TOO_LARGE": "That is too large to send. Try a smaller photo.",
+    "BAD_PHOTO": "That file could not be read as a photo.",
+    "RATE_LIMITED": "Too many reports from this connection in the last hour. Try again later, or tell the quality team.",
+    "INVALID_MOVE": "That step is not possible from the current status.",
+    "NEEDS_OWNER": "Assign an owner first.",
+    "NEEDS_ACTION": "At least one corrective action is needed first.",
+    "OPEN_ACTIONS": "Some actions are still open.",
+    "UNVERIFIED_ACTIONS": "Every action must be checked first.",
+    "OWNER_INVALID": "The owner must be a quality coordinator or the head of this department.",
+    "INCIDENT_CLOSED": "This incident is closed. Reopen it to make changes.",
+    "CONFLICT": "Someone else changed this at the same time. Reload and try again."
+  },
+  "status": {
+    "NEW": "New",
+    "TRIAGED": "Triaged",
+    "INVESTIGATING": "Investigating",
+    "ACTION_PENDING": "Action pending",
+    "VERIFYING": "Verifying",
+    "CLOSED": "Closed"
+  },
+  "report": {
+    "title": "Report an incident or near-miss",
+    "intro": "This is for fixing systems, not blaming people.",
+    "description": "What happened?",
+    "noNames": "Do not write patient or staff names.",
+    "where": "Where? (department)",
+    "choose": "Choose one",
+    "type": "What kind?",
+    "severity": "How serious?",
+    "when": "When did it happen?",
+    "anonymous": "Report anonymously",
+    "anonymousOn": "No name, contact or IP address will be stored.",
+    "named": "Your name will be attached: {name}. Only the quality team sees it.",
+    "unnamed": "You are not signed in, so no name is attached.",
+    "more": "Add a patient ID, your contact or a photo (optional)",
+    "patientRef": "Patient hospital ID (no names)",
+    "contact": "How to reach you",
+    "photo": "Photo",
+    "photoHelp": "Do not photograph faces or name labels.",
+    "submit": "Send report",
+    "sending": "Sending…",
+    "thanks": "Report received. Thank you.",
+    "reference": "Reference number: {number}",
+    "another": "Report another",
+    "invalid": "Check the form. The patient ID must be a hospital number with no spaces, and the time cannot be in the future.",
+    "offline": "Could not send. Check your connection and try again.",
+    "notReady": "Reporting is not set up yet. An admin needs to add departments first."
+  },
+  "incidents": {
+    "title": "Incidents",
+    "triage": "To triage",
+    "open": "Open",
+    "all": "All",
+    "status": "Status",
+    "severity": "Severity",
+    "onlyOverdue": "Overdue actions only",
+    "filter": "Filter",
+    "count": "{count, plural, =0 {No incidents} one {1 incident} other {# incidents}}",
+    "overdueCount": "{count, plural, one {1 action overdue} other {# actions overdue}}",
+    "unassigned": "No owner",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "incident": "Incident #{number}",
+    "type": "Type",
+    "occurred": "Happened",
+    "reported": "Reported",
+    "owner": "Owner",
+    "closed": "Closed",
+    "patientRef": "Patient ID",
+    "reportedBy": "Reported by",
+    "anonymous": "Anonymous",
+    "noName": "Not given",
+    "contact": "Contact",
+    "photo": "Photo attached to the report",
+    "moveTo": "Move to {status}",
+    "triageTitle": "Triage and assignment",
+    "actions": "Corrective and preventive actions",
+    "noActions": "No actions yet.",
+    "actionsLater": "Actions cannot be added or updated here yet.",
+    "due": "Due {date}",
+    "daysOverdue": "{count, plural, one {1 day overdue} other {# days overdue}}",
+    "actionStatus": {
+      "OPEN": "Open",
+      "DONE": "Done, not yet checked",
+      "VERIFIED": "Verified"
+    }
   }
 }

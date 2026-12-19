@@ -110,10 +110,18 @@ model Incident {
 
   investigation Investigation?
   actions       Action[]
+  photo         IncidentPhoto?
 
   @@index([status])
   @@index([departmentId, reportedAt])
   @@index([reportedAt])
+}
+
+// Kept in the database so the nightly backup covers it. JPEG with metadata removed.
+model IncidentPhoto {
+  incidentId String   @id @map("incident_id")
+  incident   Incident @relation(fields: [incidentId], references: [id])
+  data       Bytes
 }
 
 model Investigation {

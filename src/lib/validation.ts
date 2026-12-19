@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+import { STATUSES } from "@/lib/incident-status";
+import { SEVERITY_SCALE } from "@/lib/severity";
+
 // Indian mobile numbers, stored as 10 digits.
 export function normalisePhone(input: string): string {
   const digits = input.replace(/[\s()-]/g, "").replace(/^(\+91|0)(?=\d{10}$)/, "");
@@ -77,3 +80,53 @@ export const indicatorSchema = z.object({
 
 // The code identifies an indicator across imports, so it cannot change.
 export const indicatorUpdateSchema = indicatorSchema.omit({ code: true });
+
+const id = z.string().min(1).max(40);
+const blankToNull = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .nullish()
+    .transform((value) => value || null);
+
+export const reportSchema = z.object({
+  description: z.string().trim().min(5).max(4000),
+  departmentId: id,
+  typeId: id,
+  severity: z.enum(SEVERITY_SCALE),
+  // A few minutes' grace for phone clocks that run fast.
+  occurredAt: z.iso
+    .datetime()
+    .transform((value) => new Date(value))
+    .refine((date) => date.getTime() <= Date.now() + 5 * 60_000, "is in the future")
+    .refine((date) => date.getUTCFullYear() >= 2000, "is too old"),
+  // A hospital ID has a digit and no spaces, which keeps names out.
+  patientRef: blankToNull(30).pipe(
+    z
+      .string()
+      .regex(/^(?=.*\d)[A-Za-z0-9/._-]+$/, "hospital ID only")
+      .nullable(),
+  ),
+  contact: blankToNull(100),
+  anonymous: z.boolean(),
+  photo: z.base64().nullish(),
+});
+
+export const incidentUpdateSchema = z
+  .strictObject({
+    status: z.enum(STATUSES).optional(),
+    ownerId: id.nullable().optional(),
+    severity: z.enum(SEVERITY_SCALE).optional(),
+    typeId: id.optional(),
+    departmentId: id.optional(),
+  })
+  .refine((patch) => Object.keys(patch).length > 0, "nothing to change");
+
+export const incidentFilterSchema = z.object({
+  status: z.enum([...STATUSES, "OPEN"]).optional(),
+  severity: z.enum(SEVERITY_SCALE).optional(),
+  departmentId: id.optional(),
+  overdue: z.literal("1").optional(),
+  page: z.coerce.number().int().min(1).max(10_000).default(1),
+});

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 
-import type { ActionState } from "@/app/actions/admin";
+import type { ActionState } from "@/lib/run-action";
 import { Button } from "@/components/ui/button";
 
 // A form that runs a server action and shows its translated result.

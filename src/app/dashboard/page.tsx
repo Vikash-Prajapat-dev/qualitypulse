@@ -1,10 +1,13 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { AppHeader } from "@/components/app-header";
 import { Card } from "@/components/ui/card";
+import { can } from "@/lib/permissions";
+import { listIncidents } from "@/lib/services/incidents";
 import { requireUser } from "@/lib/session";
 
-// Incident counts, sentinel events and overdue actions arrive with Phases 3 to 5.
+// Indicators off target arrive in Phase 5.
 export default async function DashboardPage({
   searchParams,
 }: {
@@ -13,6 +16,21 @@ export default async function DashboardPage({
   const user = await requireUser();
   const t = await getTranslations("dashboard");
   const { denied } = await searchParams;
+
+  const views: { key: string; query: Record<string, string> }[] = [
+    { key: "new", query: { status: "NEW" } },
+    { key: "open", query: { status: "OPEN" } },
+    { key: "overdue", query: { status: "OPEN", overdue: "1" } },
+    { key: "sentinel", query: { status: "OPEN", severity: "SENTINEL" } },
+  ];
+  const counts = can(user.role, "incidents.read")
+    ? await Promise.all(
+        views.map(async (view) => ({
+          ...view,
+          total: (await listIncidents(user, view.query)).total,
+        })),
+      )
+    : [];
 
   return (
     <>
@@ -24,9 +42,25 @@ export default async function DashboardPage({
             {t("denied")}
           </p>
         )}
-        <Card>
-          <p>{t("empty")}</p>
-        </Card>
+        {counts.length === 0 && (
+          <Card>
+            <p>{t("noIncidents")}</p>
+          </Card>
+        )}
+        <div className="grid grid-cols-2 gap-3">
+          {counts.map((view) => (
+            <Link key={view.key} href={`/incidents?${new URLSearchParams(view.query)}`}>
+              <Card
+                className={
+                  view.key === "sentinel" && view.total > 0 ? "border-2 border-red-700 p-4" : "p-4"
+                }
+              >
+                <p className="text-3xl font-semibold">{view.total}</p>
+                <p className="text-sm">{t(view.key)}</p>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </main>
     </>
   );

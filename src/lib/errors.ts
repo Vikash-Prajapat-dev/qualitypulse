@@ -7,6 +7,17 @@ export type ErrorCode =
   | "DUPLICATE"
   | "LAST_ADMIN"
   | "SELF_LOCKOUT"
+  | "TOO_LARGE"
+  | "BAD_PHOTO"
+  | "RATE_LIMITED"
+  | "INVALID_MOVE"
+  | "NEEDS_OWNER"
+  | "NEEDS_ACTION"
+  | "OPEN_ACTIONS"
+  | "UNVERIFIED_ACTIONS"
+  | "OWNER_INVALID"
+  | "INCIDENT_CLOSED"
+  | "CONFLICT"
   | "INTERNAL";
 
 const statuses: Record<ErrorCode, number> = {
@@ -17,6 +28,17 @@ const statuses: Record<ErrorCode, number> = {
   DUPLICATE: 409,
   LAST_ADMIN: 409,
   SELF_LOCKOUT: 409,
+  TOO_LARGE: 400,
+  BAD_PHOTO: 400,
+  RATE_LIMITED: 429,
+  INVALID_MOVE: 409,
+  NEEDS_OWNER: 409,
+  NEEDS_ACTION: 409,
+  OPEN_ACTIONS: 409,
+  UNVERIFIED_ACTIONS: 409,
+  OWNER_INVALID: 400,
+  INCIDENT_CLOSED: 409,
+  CONFLICT: 409,
   INTERNAL: 500,
 };
 
@@ -44,6 +66,7 @@ export function toAppError(error: unknown): AppError {
 
   const prismaCode = (error as { code?: unknown } | null)?.code;
   if (prismaCode === "P2002") return new AppError("DUPLICATE");
+  if (prismaCode === "P2034") return new AppError("CONFLICT"); // two edits at once
   if (prismaCode === "P2025") return new AppError("NOT_FOUND");
   if (prismaCode === "P2003") return new AppError("BAD_REQUEST", "Unknown related record");
 

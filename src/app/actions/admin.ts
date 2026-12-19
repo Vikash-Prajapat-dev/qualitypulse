@@ -1,31 +1,17 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-
-import { toAppError, type ErrorCode } from "@/lib/errors";
+import { runAction as run, type ActionState } from "@/lib/run-action";
 import { saveDepartment } from "@/lib/services/departments";
 import { saveIncidentType } from "@/lib/services/incident-types";
 import { createIndicator, importIndicators, updateIndicator } from "@/lib/services/indicators";
 import { createUser, updateUser } from "@/lib/services/users";
 import { authorize } from "@/lib/session";
 
-export type ActionState = { ok?: true; added?: number; error?: ErrorCode };
-
 const text = (form: FormData, key: string) => {
   const value = form.get(key);
   return typeof value === "string" ? value : "";
 };
 const id = (form: FormData) => text(form, "id") || null;
-
-async function run(path: string, work: () => Promise<Omit<ActionState, "ok">>) {
-  try {
-    const result = await work();
-    revalidatePath(path);
-    return { ok: true, ...result } as ActionState;
-  } catch (error) {
-    return { error: toAppError(error).code } as ActionState;
-  }
-}
 
 export async function saveDepartmentAction(_: ActionState, form: FormData) {
   return run("/admin/departments", async () => {

@@ -98,10 +98,10 @@ test("a department head is kept out of admin pages and APIs, in Hindi too", asyn
 
 test("five wrong passwords lock the number for a while", async ({ page }) => {
   for (let attempt = 0; attempt < 5; attempt++) {
-    await signIn(page, "9000000003", "wrong-password");
+    await signIn(page, "9000000015", "wrong-password");
     await expect(page.getByText("Could not sign in.")).toBeVisible();
   }
-  await signIn(page, "9000000003");
+  await signIn(page, "9000000015");
   await expect(page.getByText("Could not sign in.")).toBeVisible();
   await expect(page).toHaveURL(/\/login$/);
 });

@@ -6,6 +6,9 @@ const permissions = {
   "incidentTypes.manage": ["ADMIN"],
   "users.manage": ["ADMIN"],
   "indicators.manage": ["ADMIN", "QUALITY"],
+  "incidents.read": ["QUALITY", "HOD", "MANAGEMENT"],
+  // A department head is limited further, to their own department's working stages.
+  "incidents.update": ["QUALITY", "HOD"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof permissions;
