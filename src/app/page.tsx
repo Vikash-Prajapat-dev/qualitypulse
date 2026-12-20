@@ -15,7 +15,7 @@ const box = "rounded-xl border bg-card p-4";
 
 export default async function LandingPage() {
   const [app, t] = await Promise.all([getTranslations("app"), getTranslations("landing")]);
-  const repo = process.env.REPO_URL || "https://github.com/your-name/qualitypulse";
+  const repo = process.env.REPO_URL || "https://github.com/Vikash-Prajapat-dev/qualitypulse";
   // On the demo itself the button signs in here; elsewhere it needs the demo's address.
   const demoHref = isDemo() ? "/login" : process.env.DEMO_URL || null;
   const list = (prefix: string, count: number) =>

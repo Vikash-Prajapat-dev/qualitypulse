@@ -1,6 +1,7 @@
 # Decisions
 
-Points the spec left open, and what was chosen.
+Points the project specification left open, and what was chosen. "Spec section N" refers to
+that specification, which is not part of this repository.
 
 ## Phase 1
 

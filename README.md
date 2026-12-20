@@ -30,7 +30,7 @@ It is not approved by or linked to NABH or any accreditation body.
 You need Git, Docker (Docker Desktop on Windows) and about 2 GB of RAM.
 
 ```sh
-git clone https://github.com/your-name/qualitypulse.git
+git clone https://github.com/Vikash-Prajapat-dev/qualitypulse.git
 cd qualitypulse
 cp .env.example .env        # then edit .env
 docker compose up -d
