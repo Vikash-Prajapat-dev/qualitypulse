@@ -22,6 +22,11 @@ const db = vi.hoisted(() => ({
   $transaction: vi.fn(),
 }));
 
+// The route reads this once, on import. CI raises it for the browser tests, so pin the default.
+vi.hoisted(() => {
+  delete process.env.REPORT_LIMIT_PER_HOUR;
+});
+
 vi.mock("@/lib/db", () => ({ db }));
 vi.mock("@/lib/session", async () => {
   const { AppError } = await import("@/lib/errors");
