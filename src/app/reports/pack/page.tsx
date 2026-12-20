@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { localName } from "@/lib/builtin-names";
 import { AppHeader } from "@/components/app-header";
 import { chosenMonth, MonthPicker } from "@/components/month-tools";
 import { Scorecard, TrendTables } from "@/components/report-tables";
@@ -61,7 +62,7 @@ export default async function MeetingPackPage({
           <ul className="space-y-2 text-sm">
             {sentinel.incidents.map((incident) => (
               <li key={incident.id}>
-                #{incident.number} · {incident.department.name} ·{" "}
+                #{incident.number} · {localName(incident.department.name, locale)} ·{" "}
                 {formatDateTime(incident.occurredAt, locale)}
                 <span className="block">{incident.description}</span>
               </li>

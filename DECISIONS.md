@@ -129,6 +129,25 @@ Points the spec left open, and what was chosen.
 49. **Meeting pack** opens on the last finished month, unless a month is picked on the
     reports screen.
 
+## Phase 6: landing page, demo mode, Hindi and installable app
+
+50. **Landing page links:** the GitHub address comes from `REPO_URL`. "Try the live demo"
+    signs in on the demo itself; elsewhere it shows only if `DEMO_URL` is set.
+51. **Demo mode** shows a banner and the sign-in details. So that one visitor cannot
+    spoil it for the next, user accounts cannot be added or changed, and photos are
+    not kept. The seed uses a public password when `DEMO_MODE=true`.
+52. **Nightly reset** empties every table and seeds again. It needs all three of
+    `DEMO_MODE=true`, `CRON_SECRET`, and a database that was seeded as a demo, so it
+    cannot wipe a hospital's records. Vercel Cron calls it at 02:00 Indian time.
+53. **Hindi names:** built-in departments, incident types and indicators are translated
+    on screen. Names a hospital types or changes are shown as typed. The CSV stays in
+    English.
+54. **Installable app:** it opens on the report form. Nothing but an offline notice is
+    cached. Browsers allow installing only over HTTPS or on localhost, so on a plain
+    `http://` hospital address the QR code and a home-screen shortcut are the way in.
+55. **QR poster** is for admins and the quality team, in both languages, and points at
+    `APP_URL/report`.
+
 ## Open for later phases
 
 - **Redaction:** spec section 8 lets the quality coordinator redact free text, with the

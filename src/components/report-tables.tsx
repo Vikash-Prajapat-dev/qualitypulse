@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { localName } from "@/lib/builtin-names";
 import { Card } from "@/components/ui/card";
 import { formatRate } from "@/lib/indicators";
 import type { getIncidentTrends, getScorecard } from "@/lib/services/reports";
@@ -49,7 +50,7 @@ export async function TrendTables({
             {group.rows.map((row) => (
               <tr key={row.name}>
                 <th scope="row" className={head}>
-                  {row.name}
+                  {localName(row.name, locale)}
                 </th>
                 {row.counts.map((count, i) => (
                   <td key={trends.months[i]} className={cell}>
@@ -69,14 +70,14 @@ export async function TrendTables({
 type Score = Awaited<ReturnType<typeof getScorecard>>["hospital"][number];
 
 export async function Scorecard({ card }: { card: Awaited<ReturnType<typeof getScorecard>> }) {
-  const t = await getTranslations("scorecard");
+  const [t, locale] = await Promise.all([getTranslations("scorecard"), getLocale()]);
 
   const indicators = (list: Score[]) =>
     list.length > 0 && (
       <ul className="space-y-1 text-sm">
         {list.map((indicator) => (
           <li key={indicator.id} className="flex flex-wrap justify-between gap-x-3 border-t pt-1">
-            <span>{indicator.name}</span>
+            <span>{localName(indicator.name, locale)}</span>
             <span>
               <span className="font-semibold">{formatRate(indicator.rate) ?? t("noData")}</span>
               {indicator.target !== null && ` · ${t("target", { value: indicator.target })}`}
@@ -99,7 +100,7 @@ export async function Scorecard({ card }: { card: Awaited<ReturnType<typeof getS
       </Card>
       {card.departments.map((department) => (
         <Card key={department.id} className="break-inside-avoid space-y-2 p-4">
-          <h2 className="font-semibold">{department.name}</h2>
+          <h2 className="font-semibold">{localName(department.name, locale)}</h2>
           <dl className="grid grid-cols-[1fr_auto] gap-x-3 text-sm">
             <dt>{t("incidents")}</dt>
             <dd className="text-right">{department.incidents}</dd>

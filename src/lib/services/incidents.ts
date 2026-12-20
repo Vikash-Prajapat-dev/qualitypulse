@@ -4,6 +4,7 @@ import { isOverdue } from "@/lib/actions";
 import { writeAudit } from "@/lib/audit";
 import { todayInIndia } from "@/lib/dates";
 import { db } from "@/lib/db";
+import { isDemo } from "@/lib/demo";
 import { AppError } from "@/lib/errors";
 import { canRoleMove, checkMove, needsOwner, nextStatuses } from "@/lib/incident-status";
 import { MAX_PHOTO_BYTES, stripJpegMetadata } from "@/lib/photo";
@@ -32,7 +33,8 @@ export async function reportIncident(input: unknown, signedInUserId: string | nu
   const { photo, contact, ...fields } = reportSchema.parse(input);
   const reporterUserId = fields.anonymous ? null : signedInUserId;
   const reporterContact = fields.anonymous ? null : contact;
-  const data = photo ? preparePhoto(photo) : null;
+  // The public demo keeps no uploads from strangers.
+  const data = photo && !isDemo() ? preparePhoto(photo) : null;
 
   const [department, type] = await Promise.all([
     db.department.findUnique({ where: { id: fields.departmentId }, select: { id: true } }),

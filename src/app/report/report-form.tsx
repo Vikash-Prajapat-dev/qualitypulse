@@ -1,10 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form-fields";
+import { localName } from "@/lib/builtin-names";
 import { SEVERITY_SCALE } from "@/lib/severity";
 
 type Option = { id: string; name: string };
@@ -33,11 +34,14 @@ export function ReportForm({
   departments,
   types,
   signedInName,
+  allowPhoto,
 }: {
   departments: Option[];
   types: Option[];
   signedInName: string | null;
+  allowPhoto: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("report");
   const severity = useTranslations("severity");
   const errors = useTranslations("errors");
@@ -136,7 +140,7 @@ export function ReportForm({
           </option>
           {departments.map((d) => (
             <option key={d.id} value={d.id}>
-              {d.name}
+              {localName(d.name, locale)}
             </option>
           ))}
         </Select>
@@ -148,7 +152,7 @@ export function ReportForm({
           {types.map((type) => (
             <label key={type.id} className={choice}>
               <input type="radio" name="typeId" value={type.id} required />
-              {type.name}
+              {localName(type.name, locale)}
             </label>
           ))}
         </div>
@@ -204,10 +208,12 @@ export function ReportForm({
             <Input name="contact" maxLength={100} />
           </Field>
         )}
-        <Field label={t("photo")}>
-          <Input type="file" name="photo" accept="image/*" className="py-2" />
-          <span className="block font-normal text-muted-foreground">{t("photoHelp")}</span>
-        </Field>
+        {allowPhoto && (
+          <Field label={t("photo")}>
+            <Input type="file" name="photo" accept="image/*" className="py-2" />
+            <span className="block font-normal text-muted-foreground">{t("photoHelp")}</span>
+          </Field>
+        )}
       </details>
 
       {error && (

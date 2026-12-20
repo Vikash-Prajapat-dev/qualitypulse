@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { localName } from "@/lib/builtin-names";
 import { AppHeader } from "@/components/app-header";
 import { SeverityBadge } from "@/components/severity-badge";
 import { Button } from "@/components/ui/button";
@@ -81,7 +82,7 @@ export default async function IncidentsPage({ searchParams }: { searchParams: Pr
                   <option value="">{t("all")}</option>
                   {departments.map((d) => (
                     <option key={d.id} value={d.id}>
-                      {d.name}
+                      {localName(d.name, locale)}
                     </option>
                   ))}
                 </Select>
@@ -127,7 +128,7 @@ export default async function IncidentsPage({ searchParams }: { searchParams: Pr
                   </div>
                   <p className="line-clamp-2">{incident.description}</p>
                   <p className="text-sm text-muted-foreground">
-                    {incident.type.name} · {incident.department.name} ·{" "}
+                    {localName(incident.type.name, locale)} · {localName(incident.department.name, locale)} ·{" "}
                     {formatDateTime(incident.reportedAt, locale)} ·{" "}
                     {incident.owner?.name ?? t("unassigned")}
                   </p>

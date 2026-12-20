@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { updateActionAction } from "@/app/actions/capa";
+import { localName } from "@/lib/builtin-names";
 import { ActionForm } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
 import { Card } from "@/components/ui/card";
@@ -20,7 +21,11 @@ export default async function ActionsPage({
 }) {
   const user = await requirePage("incidents.read");
   const reminders = (await searchParams).view === "reminders";
-  const [t, board] = await Promise.all([getTranslations("capa"), actionBoard(user)]);
+  const [t, locale, board] = await Promise.all([
+    getTranslations("capa"),
+    getLocale(),
+    actionBoard(user),
+  ]);
   const today = todayInIndia();
 
   const row = (action: Item, showOwner: boolean) => (
@@ -35,7 +40,7 @@ export default async function ActionsPage({
           t("incident", { number: action.incident.number })
         )}
         {" · "}
-        {action.incident.department.name}
+        {localName(action.incident.department.name, locale)}
         {showOwner && ` · ${action.owner.name}`}
         {" · "}
         {t("due", { date: dateOnly(action.dueDate) })}

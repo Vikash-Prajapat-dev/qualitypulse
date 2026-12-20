@@ -13,6 +13,7 @@ const links: { href: string; key: string; permission: Permission }[] = [
   { href: "/indicators", key: "runCharts", permission: "indicators.read" },
   { href: "/scorecards", key: "scorecards", permission: "reports.read" },
   { href: "/reports", key: "reports", permission: "reports.read" },
+  { href: "/poster", key: "poster", permission: "poster.print" },
   { href: "/admin/departments", key: "departments", permission: "departments.manage" },
   { href: "/admin/incident-types", key: "incidentTypes", permission: "incidentTypes.manage" },
   { href: "/admin/indicators", key: "indicators", permission: "indicators.manage" },

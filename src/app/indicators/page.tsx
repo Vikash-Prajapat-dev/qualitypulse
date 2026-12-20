@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
+import { localName } from "@/lib/builtin-names";
 import { AppHeader } from "@/components/app-header";
 import { Card } from "@/components/ui/card";
 import { formatRate, isOffTarget } from "@/lib/indicators";
@@ -15,7 +16,8 @@ export default async function RunChartsPage({
 }) {
   const user = await requirePage("indicators.read");
   const offOnly = (await searchParams).view === "off";
-  const [t, indicators, all] = await Promise.all([
+  const [locale, t, indicators, all] = await Promise.all([
+    getLocale(),
     getTranslations("monthly"),
     getTranslations("indicators"),
     listCharts(),
@@ -44,8 +46,8 @@ export default async function RunChartsPage({
               <Link href={`/indicators/${indicator.id}`} className="block">
                 <Card className="flex flex-wrap items-center justify-between gap-2 p-4">
                   <span className="font-medium">
-                    {indicator.name}
-                    {indicator.department && ` (${indicator.department.name})`}
+                    {localName(indicator.name, locale)}
+                    {indicator.department && ` (${localName(indicator.department.name, locale)})`}
                   </span>
                   <span className="text-sm">
                     {indicator.month ? `${indicator.month}: ` : ""}

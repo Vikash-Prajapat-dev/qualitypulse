@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { updateIncidentAction } from "@/app/actions/incidents";
+import { localName } from "@/lib/builtin-names";
 import { ActionForm } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
 import { SeverityBadge } from "@/components/severity-badge";
@@ -53,8 +54,8 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
       : null;
 
   const facts: [string, string | null | undefined][] = [
-    [t("type"), incident.type.name],
-    [common("department"), incident.department.name],
+    [t("type"), localName(incident.type.name, locale)],
+    [common("department"), localName(incident.department.name, locale)],
     [t("occurred"), formatDateTime(incident.occurredAt, locale)],
     [t("reported"), formatDateTime(incident.reportedAt, locale)],
     [t("owner"), incident.owner?.name ?? t("unassigned")],
@@ -165,7 +166,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
                       .filter((type) => type.active || type.id === incident.type.id)
                       .map((type) => (
                         <option key={type.id} value={type.id}>
-                          {type.name}
+                          {localName(type.name, locale)}
                         </option>
                       ))}
                   </Select>
@@ -174,7 +175,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
                   <Select name="departmentId" defaultValue={incident.department.id}>
                     {departments.map((d) => (
                       <option key={d.id} value={d.id}>
-                        {d.name}
+                        {localName(d.name, locale)}
                       </option>
                     ))}
                   </Select>

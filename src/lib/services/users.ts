@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 
 import { writeAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { refuseInDemo } from "@/lib/demo";
 import { AppError } from "@/lib/errors";
 import { newUserSchema, userUpdateSchema } from "@/lib/validation";
 
@@ -19,6 +20,7 @@ export const listUsers = () =>
   db.user.findMany({ select: publicFields, orderBy: [{ active: "desc" }, { name: "asc" }] });
 
 export async function createUser(actorUserId: string, input: unknown) {
+  refuseInDemo();
   const { password, ...data } = newUserSchema.parse(input);
   const passwordHash = await bcrypt.hash(password, 12);
 
@@ -39,6 +41,7 @@ export async function createUser(actorUserId: string, input: unknown) {
 }
 
 export async function updateUser(actorUserId: string, id: string, input: unknown) {
+  refuseInDemo();
   const { password, ...data } = userUpdateSchema.parse(input);
   if (actorUserId === id && (!data.active || data.role !== "ADMIN")) {
     throw new AppError("SELF_LOCKOUT");

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { LanguageSwitch } from "@/components/language-switch";
 import { db } from "@/lib/db";
+import { isDemo } from "@/lib/demo";
 import { getCurrentUser } from "@/lib/session";
 
 import { ReportForm } from "./report-form";
@@ -36,7 +37,12 @@ export default async function ReportPage() {
       {departments.length === 0 || types.length === 0 ? (
         <p role="alert">{t("notReady")}</p>
       ) : (
-        <ReportForm departments={departments} types={types} signedInName={user?.name ?? null} />
+        <ReportForm
+          departments={departments}
+          types={types}
+          signedInName={user?.name ?? null}
+          allowPhoto={!isDemo()}
+        />
       )}
     </main>
   );

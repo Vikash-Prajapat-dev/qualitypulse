@@ -17,6 +17,7 @@ const permissions = {
   "reports.read": ["QUALITY", "MANAGEMENT"],
   "incidents.export": ["QUALITY", "ADMIN"],
   "audit.read": ["ADMIN"],
+  "poster.print": ["ADMIN", "QUALITY"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof permissions;

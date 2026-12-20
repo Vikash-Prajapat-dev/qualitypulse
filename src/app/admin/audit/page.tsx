@@ -37,7 +37,12 @@ export default async function AuditPage({
             <li key={entry.id}>
               <Card className="space-y-1 p-3 text-sm">
                 <p>
-                  <span className="font-semibold">{entry.action}</span> · {entry.entity}
+                  <span className="font-semibold">
+                    {t.has(`actions.${entry.action.replace(".", "_")}`)
+                      ? t(`actions.${entry.action.replace(".", "_")}`)
+                      : entry.action}
+                  </span>{" "}
+                  · {t.has(`entities.${entry.entity}`) ? t(`entities.${entry.entity}`) : entry.entity}
                 </p>
                 <p className="text-muted-foreground">
                   {formatDateTime(entry.at, locale)} · {entry.actor ?? t("noActor")}

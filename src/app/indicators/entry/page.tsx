@@ -1,6 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { saveMonthAction } from "@/app/actions/monthly";
+import { localName } from "@/lib/builtin-names";
 import { ActionForm } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
 import { chosenMonth, MonthPicker } from "@/components/month-tools";
@@ -18,7 +19,8 @@ export default async function EntryPage({
   const user = await requirePage("indicators.manage");
   // Figures are usually entered once a month has ended.
   const month = chosenMonth((await searchParams).month, addMonths(currentMonth(), -1));
-  const [t, common, indicators, { indicators: rows, departments }] = await Promise.all([
+  const [locale, t, common, indicators, { indicators: rows, departments }] = await Promise.all([
+    getLocale(),
     getTranslations("monthly"),
     getTranslations("common"),
     getTranslations("indicators"),
@@ -43,17 +45,17 @@ export default async function EntryPage({
               <Card key={indicator.id} className="p-4">
                 <fieldset className="grid gap-3 sm:grid-cols-2">
                   <legend className="mb-2 font-semibold">
-                    {indicator.name}
-                    {indicator.department && ` (${indicator.department.name})`}
+                    {localName(indicator.name, locale)}
+                    {indicator.department && ` (${localName(indicator.department.name, locale)})`}
                   </legend>
-                  <Field label={indicator.numeratorLabel}>
+                  <Field label={localName(indicator.numeratorLabel, locale)}>
                     <Input
                       {...count}
                       name={`numerator.${indicator.id}`}
                       defaultValue={value?.numerator ?? ""}
                     />
                   </Field>
-                  <Field label={indicator.denominatorLabel}>
+                  <Field label={localName(indicator.denominatorLabel, locale)}>
                     <Input
                       {...count}
                       name={`denominator.${indicator.id}`}
@@ -77,7 +79,7 @@ export default async function EntryPage({
             <p className="text-sm text-muted-foreground">{t("patientDaysHelp")}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {departments.map((department) => (
-                <Field key={department.id} label={department.name}>
+                <Field key={department.id} label={localName(department.name, locale)}>
                   <Input
                     {...count}
                     name={`days.${department.id}`}

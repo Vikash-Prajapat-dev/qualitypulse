@@ -19,6 +19,7 @@ export type ErrorCode =
   | "NOT_AT_THIS_STAGE"
   | "PAST_DUE_DATE"
   | "INCOMPLETE_ROW"
+  | "DEMO_LOCKED"
   | "INCIDENT_CLOSED"
   | "CONFLICT"
   | "INTERNAL";
@@ -43,6 +44,7 @@ const statuses: Record<ErrorCode, number> = {
   NOT_AT_THIS_STAGE: 409,
   PAST_DUE_DATE: 400,
   INCOMPLETE_ROW: 400,
+  DEMO_LOCKED: 403,
   INCIDENT_CLOSED: 409,
   CONFLICT: 409,
   INTERNAL: 500,

@@ -29,6 +29,8 @@ services:
       APP_URL: ${APP_URL:-http://localhost:3012}
       REPORT_LIMIT_PER_HOUR: ${REPORT_LIMIT_PER_HOUR:-5}
       DEMO_MODE: ${DEMO_MODE:-false}
+      REPO_URL: ${REPO_URL:-}
+      DEMO_URL: ${DEMO_URL:-}
       SEED_DEMO: ${SEED_DEMO:-true}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
     ports:
