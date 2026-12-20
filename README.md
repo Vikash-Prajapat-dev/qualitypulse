@@ -9,6 +9,9 @@ English and Hindi.
 
 It is not approved by or linked to NABH or any accreditation body.
 
+**Live demo:** https://qualitypulse-omega.vercel.app (invented data, sign-in details on the
+login page, resets every night). Do not enter real incidents or patient details.
+
 ## What it does
 
 - **Report form** opened by a ward QR poster, with no sign-in. Reports can be anonymous:
