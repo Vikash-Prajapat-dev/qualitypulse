@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Type check, tests and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: qualitypulse
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: qualitypulse
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U qualitypulse"
+          --health-interval 5s --health-retries 20
+    env:
+      # Throwaway values for a database that lives only as long as this job.
+      DATABASE_URL: postgresql://qualitypulse:ci-only-password@localhost:5432/qualitypulse
+      AUTH_SECRET: ci-only-secret-not-used-anywhere-else
+      SEED_PASSWORD: ci-only-password
+      APP_URL: http://localhost:3012
+      # All the browser tests report from one address.
+      REPORT_LIMIT_PER_HOUR: "100"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx prisma migrate deploy
+      - name: Schema and migrations agree
+        run: >-
+          npx prisma migrate diff --exit-code
+          --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma
+      - run: npx prisma db seed
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results
+
+  docker:
+    name: Clean install with Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make a .env with random secrets
+        run: |
+          cp .env.example .env
+          for key in POSTGRES_PASSWORD AUTH_SECRET BACKUP_PASSPHRASE; do
+            sed -i "s|^$key=.*|$key=$(openssl rand -hex 24)|" .env
+          done
+      - run: docker compose up -d --build --wait --wait-timeout 300
+      - run: curl --fail http://localhost:3012/api/health
+      - run: docker compose exec -T app npx prisma db seed
+      - name: Back up and restore
+        run: |
+          docker compose exec -T backup backup now
+          file=$(find backups -name '*.sql.gz.gpg' | sort | tail -n 1)
+          docker compose run --rm --no-deps -T backup restore "$file" qualitypulse_restore
+      - run: docker compose logs
+        if: failure()

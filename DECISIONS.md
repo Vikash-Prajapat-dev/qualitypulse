@@ -148,6 +148,16 @@ Points the spec left open, and what was chosen.
 55. **QR poster** is for admins and the quality team, in both languages, and points at
     `APP_URL/report`.
 
+## Phase 7: tests, CI and guides
+
+56. **Dependency advisories** (rechecked, see 11): `postcss`, `effect` and `deepmerge-ts`
+    are pinned to patched versions with `overrides` in package.json. `npm audit` then
+    reports none. Remove the overrides when Next and Prisma ship these themselves.
+57. **Browser tests do not retry**, because they add records. CI runs them once against a
+    freshly seeded database, and fails if the seed password is missing.
+58. **Forgotten admin password** is reset in the database (ADMIN_GUIDE section 10). There
+    is no screen for it.
+
 ## Open for later phases
 
 - **Redaction:** spec section 8 lets the quality coordinator redact free text, with the
